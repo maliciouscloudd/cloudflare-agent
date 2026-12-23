@@ -12,7 +12,7 @@ An assistant people text on iMessage, WhatsApp Business, Telegram and SMS, runni
 ## How it works
 
 ```text
-Photon ──signed webhook──▶ Worker fetch ──▶ PhotonAgent (root Durable Object)
+Photon ──signed webhook──▶ Worker fetch ──▶ MoireAgent (root Durable Object)
                            verify, filter      │ one sub-agent per Space
                                                ▼
                                           Workers AI ──reply──▶ Photon API
@@ -85,7 +85,7 @@ Everything about the agent's behaviour is at the top of `src/agent.ts`.
 - `MOIRE_IDENTITY` and `SYSTEM_PROMPT`: the agent's name, greeting and instructions. The Moire worker keeps its own system prompt, so these travel to it as a note on each message (see `src/moire.ts`).
 - `COMPACT_AFTER_TOKENS` and `KEEP_RECENT_TOKENS`: how much history a reply sends. Once a conversation's estimated size passes the first, its older part becomes a summary and the most recent messages, up to the second, stay word for word. Keep both well below the model's context window. The estimate is rough, about four characters to a token, and runs low for Chinese, Japanese and Korean text.
 
-To give the agent tools, override `getTools()` on `PhotonAgent`; Think's [tools guide](https://github.com/cloudflare/agents/blob/main/docs/think/tools.md) shows how. Deploy again with `npx wrangler deploy`.
+To give the agent tools, override `getTools()` on `MoireAgent`; Think's [tools guide](https://github.com/cloudflare/agents/blob/main/docs/think/tools.md) shows how. Deploy again with `npx wrangler deploy`.
 
 ## Develop
 

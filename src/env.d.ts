@@ -1,7 +1,7 @@
 interface Env {
   AI: Ai;
   MOIRE_URL?: string;
-  PhotonAgent: DurableObjectNamespace<import("./agent").PhotonAgent>;
+  MoireAgent: DurableObjectNamespace<import("./agent").MoireAgent>;
   PHOTON_PROJECT_ID?: string;
   PHOTON_API_KEY?: string;
   PHOTON_WEBHOOK_SECRET?: string;

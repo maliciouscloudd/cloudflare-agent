@@ -27,7 +27,7 @@ const SYSTEM_PROMPT = [
 ].join("\n");
 
 // The class keeps its name so existing Durable Object storage and migrations still apply.
-export class PhotonAgent extends Think<Env> {
+export class MoireAgent extends Think<Env> {
   override contextOverflow = { reactive: true };
 
   override getModel() {

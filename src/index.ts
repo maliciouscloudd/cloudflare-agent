@@ -1,11 +1,11 @@
 import { ThinkMessengerStateAgent } from "@cloudflare/think/messengers";
 import { getAgentByName } from "agents";
 
-import { PhotonAgent } from "./agent";
+import { MoireAgent } from "./agent";
 import { readPhotonConfig, WEBHOOK_PATH } from "./config";
 import { screenWebhook } from "./screen";
 
-export { PhotonAgent, ThinkMessengerStateAgent };
+export { MoireAgent, ThinkMessengerStateAgent };
 
 const ROOT_AGENT = "default";
 
@@ -33,7 +33,7 @@ export default {
       case "ignore":
         return new Response(null, { status: 204 });
       case "forward": {
-        const agent = await getAgentByName(env.PhotonAgent, ROOT_AGENT);
+        const agent = await getAgentByName(env.MoireAgent, ROOT_AGENT);
         return agent.fetch(new Request(request.url, { method: "POST", headers: request.headers, body }));
       }
     }
